@@ -38,3 +38,11 @@
 - Открыть каталог и нажать «Штурмовые». Найти в `catalog.html` ссылку `#traverse` и карточку с `id="traverse"`. Подсветка в `css/style.css`, искать `:target`.
 - Сузить окно. В `css/style.css` найти `.cards` (Grid) и `.site-nav` (Flexbox). Потом открыть сравнение и прокрутить таблицу вбок.
 - На карточке нажать «Заказать» и проверить выбранную модель. Попробовать пустые поля, неверный телефон и корректные вымышленные данные. Посмотреть `checkValidity()` и `showModal()` в `js/main.js`.
+
+## БЭМ
+
+- `site-header` и `site-nav` — шапка и меню.
+- `product-card` и `product-card__title` — карточка и её заголовок.
+- `order-dialog` и `order-dialog__heading` — окно заявки и его шапка.
+- `order-form`, `order-form__label` и `order-form__input` — форма, подписи и поля.
+- `button--primary` и `button--secondary` — варианты кнопки.
