@@ -1,4 +1,8 @@
 :root {
+  --radius-sm: 3px;
+  --radius-md: 4px;
+  --error: #a22a24;
+  --success: #296447;
   --ink: #193a3a;
   --paper: #fbfcf7;
   --mist: #eaf0e7;
@@ -22,6 +26,7 @@ h3 { font-size: 1.45rem; }
 small { font-size: .58em; font-weight: 500; }
 main { min-height: 64vh; padding-block: 1.5rem 4.5rem; }
 main > section + section { margin-top: clamp(2.8rem, 6vw, 5.5rem); }
+/* Шапка и навигация */
 .site-header { border-bottom: 1px solid var(--line); }
 .site-header__inner, .site-footer__inner, .section-head, .product-card__foot { display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
 .site-header__inner { padding-block: 1.1rem; }
@@ -39,12 +44,13 @@ main > section + section { margin-top: clamp(2.8rem, 6vw, 5.5rem); }
 .hero__copy > p:not(.kicker) { max-width: 34ch; margin-bottom: 1.5rem; }
 .kicker { text-transform: uppercase; font-size: .8rem; letter-spacing: .14em; font-weight: bold; }
 .hero__art { height: 100%; width: 100%; object-fit: cover; }
-.button { display: inline-block; border: 0; border-radius: 4px; padding: .8rem 1.25rem; background: var(--ink); color: white; font: inherit; font-weight: bold; text-decoration: none; cursor: pointer; }
+.button { display: inline-block; border: 0; border-radius: var(--radius-md); padding: .8rem 1.25rem; background: var(--ink); color: white; font: inherit; font-weight: bold; text-decoration: none; cursor: pointer; }
 .button:hover { background: #345853; color: white; }
 .hero .button { background: #efd5a1; color: var(--ink); }
 .hero .button:hover { background: #fff0ca; }
 .hero__anchor { display: inline-block; margin: .65rem; }
 .hero__anchor:hover { color: #f6d796; }
+/* Карточки и каталог */
 .section-head { align-items: baseline; margin-bottom: 1rem; }
 .section-head h2 { margin: 0; }
 .cards, .notes { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: var(--space); }
@@ -73,10 +79,11 @@ caption { text-align: left; padding: .6rem 0; font-weight: bold; }
 thead { background: var(--ink); color: white; }
 th, td { padding: .8rem 1rem; border-bottom: 1px solid var(--line); }
 tbody tr:nth-child(even) { background: var(--mist); }
+/* Форма и диалог */
 .order-layout { grid-template-columns: minmax(14rem, 1fr) minmax(18rem, 2fr); }
 .order-form { display: grid; max-width: 39rem; gap: .32rem; }
 .order-form label:not(:first-child) { margin-top: .65rem; }
-input, textarea, select { width: 100%; padding: .65rem; border: 1px solid #788d82; background: white; color: var(--ink); border-radius: 3px; font: inherit; }
+input, textarea, select { width: 100%; padding: .65rem; border: 1px solid #788d82; background: white; color: var(--ink); border-radius: var(--radius-sm); font: inherit; }
 textarea { resize: vertical; }
 .order-form__agree { display: flex; align-items: baseline; gap: .6rem; }
 input[type="checkbox"] { width: auto; }
@@ -92,10 +99,18 @@ dialog::backdrop { background: rgb(16 34 32 / 70%); }
   .filter nav { display: flex; gap: 1rem; flex-wrap: wrap; margin-bottom: .6rem; }
 }
 @media (max-width: 680px) {
-  .hero, .cards, .detail, .notes, .order-layout { grid-template-columns: 1fr; }
+  .hero, .cards, .detail, .notes, /* Форма и диалог */
+.order-layout { grid-template-columns: 1fr; }
   .hero__art { height: 13rem; }
   .site-nav { font-size: .94rem; }
   .product-card__image { max-height: 19rem; object-fit: contain; background: #edf0e9; }
 }
 
 .home-note { margin-top: var(--space); }
+
+.product-card:hover { border-color: var(--ink); }
+.order-form :is(input, select, textarea):hover { border-color: var(--ink); }
+.order-form [aria-invalid="true"] { border-color: var(--error); }
+.dialog-heading { display: flex; flex-wrap: wrap; align-items: start; justify-content: space-between; gap: .75rem; }
+dialog { width: min(36rem, 94%); max-width: 94%; max-height: 90vh; overflow-y: auto; }
+.success-message { padding: .8rem 1rem; margin-block: 1rem; border-inline-start: 4px solid var(--success); background: var(--mist); }
