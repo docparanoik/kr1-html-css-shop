@@ -65,8 +65,14 @@ main > section + section { margin-top: clamp(2.8rem, 6vw, 5.5rem); }
 .notes p:last-child { margin-bottom: 0; }
 .crumbs { color: #475e58; margin: .35rem 0 2rem; }
 .catalog, .order-layout, .detail { display: grid; grid-template-columns: 14rem 1fr; align-items: start; gap: var(--space); }
-.filter { position: sticky; top: 1rem; padding: 1rem; border-top: 3px solid var(--ink); background: var(--mist); }
+.catalog { grid-template-areas: "filters products"; }
+.catalog-products { grid-area: products; min-width: 0; }
+.filter { grid-area: filters; position: sticky; top: 1rem; padding: 1rem; border-top: 3px solid var(--ink); background: var(--mist); }
 .filter h2, .subhead { font-size: 1.4rem; }
+.filters-form { margin-top: 1.25rem; }
+.filters-form fieldset { min-width: 0; margin: 0 0 .75rem; border: 1px solid var(--line); }
+.filters-form label { display: block; }
+.filters-form p { font-size: .88rem; }
 .filter nav { display: grid; gap: .65rem; margin-bottom: 1.5rem; }
 .cards--catalog { gap: .85rem; }
 .detail { grid-template-columns: 1fr 1fr; align-items: center; }
@@ -94,8 +100,10 @@ dialog::backdrop { background: rgb(16 34 32 / 70%); }
 .site-footer__inner { padding-block: 2rem; }
 .site-footer a:hover { color: #f6d796; }
 @media (max-width: 900px) {
-  .catalog { grid-template-columns: 1fr; }
-  .filter { position: static; }
+  .catalog { grid-template-columns: 1fr; grid-template-areas: "filters" "products"; }
+  .catalog { grid-template-areas: "filters products"; }
+.catalog-products { grid-area: products; min-width: 0; }
+.filter { grid-area: filters; position: static; }
   .filter nav { display: flex; gap: 1rem; flex-wrap: wrap; margin-bottom: .6rem; }
 }
 @media (max-width: 680px) {

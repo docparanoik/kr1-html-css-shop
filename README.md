@@ -17,7 +17,7 @@
 ## Структура
 
 - `index.html` — главная страница.
-- `catalog.html` — каталог с навигацией по назначению.
+- `catalog.html` — каталог с навигацией по назначению и статическими фильтрами.
 - `product.html`, `traverse.html`, `moraine.html` — страницы рюкзаков.
 - `compare.html` — сравнение моделей.
 - `order.html`, `contacts.html` — заявка и контакты.

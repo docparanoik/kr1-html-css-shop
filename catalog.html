@@ -34,8 +34,26 @@
             <a href="#moraine">Походные · 55 л</a>
           </nav>
           <a href="compare.html">Таблица сравнения</a>
+          <form class="filters-form" aria-label="Демонстрационные фильтры">
+            <h2>Фильтры</h2>
+            <fieldset>
+              <legend>Категория</legend>
+              <label><input type="checkbox" name="category" value="day"> Однодневные</label>
+              <label><input type="checkbox" name="category" value="summit"> Штурмовые</label>
+              <label><input type="checkbox" name="category" value="trek"> Походные</label>
+            </fieldset>
+            <fieldset>
+              <legend>Цена, ₽</legend>
+              <label for="price-from">От</label>
+              <input id="price-from" type="number" name="price-from" min="0">
+              <label for="price-to">До</label>
+              <input id="price-to" type="number" name="price-to" min="0">
+            </fieldset>
+            <p>Поля демонстрационные. Список товаров не меняется.</p>
+            <button type="button" class="button" disabled>Применить</button>
+          </form>
         </aside>
-        <section>
+        <section class="catalog-products">
           <h2 class="subhead">Все модели</h2>
           <div class="cards cards--catalog">
             <article class="product-card" id="saddle">
