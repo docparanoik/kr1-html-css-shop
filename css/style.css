@@ -101,9 +101,7 @@ input[type="checkbox"] { width: auto; }
 .site-footer a:hover { color: #f6d796; }
 @media (max-width: 900px) {
   .catalog { grid-template-columns: 1fr; grid-template-areas: "filters" "products"; }
-  .catalog { grid-template-areas: "filters products"; }
-.catalog-products { grid-area: products; min-width: 0; }
-.filter { grid-area: filters; position: static; }
+  .filter { position: static; }
   .filter nav { display: flex; gap: 1rem; flex-wrap: wrap; margin-bottom: .6rem; }
 }
 @media (max-width: 680px) {
