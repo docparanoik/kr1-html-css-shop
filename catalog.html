@@ -6,6 +6,7 @@
     <meta name="description" content="Однодневные, штурмовые и походные рюкзаки в учебном каталоге.">
     <title>Каталог | Высотное бюро</title>
     <link rel="stylesheet" href="css/style.css">
+    <script src="js/main.js" defer></script>
   </head>
   <body id="top">
     <a class="skip-link" href="#content">К содержанию</a>
@@ -46,6 +47,7 @@
                 <div class="product-card__foot">
                   <b>7 900 ₽</b>
                   <a href="product.html" aria-label="Подробнее о модели Седло">Подробнее</a>
+                <button class="button" type="button" data-order-product="saddle">Заказать</button>
                 </div>
               </div>
             </article>
@@ -58,6 +60,7 @@
                 <div class="product-card__foot">
                   <b>11 900 ₽</b>
                   <a href="traverse.html" aria-label="Подробнее о модели Траверс">Подробнее</a>
+                <button class="button" type="button" data-order-product="traverse">Заказать</button>
                 </div>
               </div>
             </article>
@@ -70,12 +73,45 @@
                 <div class="product-card__foot">
                   <b>15 900 ₽</b>
                   <a href="moraine.html" aria-label="Подробнее о модели Морена">Подробнее</a>
+                <button class="button" type="button" data-order-product="moraine">Заказать</button>
                 </div>
               </div>
             </article>
           </div>
         </section>
       </div>
+      <dialog id="order-dialog" aria-labelledby="order-dialog-title">
+        <div class="dialog-heading">
+          <h2 id="order-dialog-title">Заявка на рюкзак</h2>
+          <form method="dialog"><button class="button" type="submit">Закрыть</button></form>
+        </div>
+        <p>Используйте вымышленные контакты. Данные остаются в браузере.</p>
+        <form class="order-form" data-order-form method="dialog" novalidate>
+          <label for="model">Модель</label>
+          <select name="model" id="model" required><option value="">Выберите рюкзак</option><option value="saddle">Седло · 24 л</option><option value="traverse">Траверс · 38 л</option><option value="moraine">Морена · 55 л</option></select>
+          <label for="person">Имя</label>
+          <input id="person" name="person" required>
+          <label for="email">Электронная почта</label>
+          <input type="email" name="email" id="email" required>
+          <label for="phone">Телефон</label>
+          <input type="tel" name="phone" id="phone" required inputmode="tel" pattern="[+]?[0-9]{10,15}" aria-describedby="phone-hint">
+          <small id="phone-hint">Введите 10–15 цифр без пробелов. В начале можно указать +.</small>
+          <label for="date">Дата связи (по желанию)</label>
+          <input type="date" name="date" id="date">
+          <label for="topic">Тема заявки</label>
+          <select name="topic" id="topic" required>
+            <option value="">Выберите тему</option>
+            <option value="order">Заказ товара</option>
+            <option value="advice">Консультация</option>
+            <option value="delivery">Доставка</option>
+          </select>
+          <label for="comment">Комментарий (по желанию)</label>
+          <textarea name="comment" id="comment" rows="3"></textarea>
+          <label class="order-form__agree" for="agree"><input type="checkbox" id="agree" name="agree" required> Согласен на обработку данных в учебной форме</label>
+          <button class="button" type="submit">Отправить заявку</button>
+        </form>
+      </dialog>
+      <p class="success-message" data-order-success role="status" hidden>Учебная заявка заполнена. Данные не отправлены.</p>
     </main>
     <footer class="site-footer">
       <div class="wrap site-footer__inner">
