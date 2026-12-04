@@ -93,9 +93,9 @@ input, textarea, select { width: 100%; padding: .65rem; border: 1px solid #788d8
 textarea { resize: vertical; }
 .order-form__agree { display: flex; align-items: baseline; gap: .6rem; }
 input[type="checkbox"] { width: auto; }
-.order-form .button { justify-self: start; margin-top: 1rem; }
-dialog { border: 1px solid var(--line); max-width: min(28rem, 90%); padding: 2rem; color: var(--ink); }
-dialog::backdrop { background: rgb(16 34 32 / 70%); }
+.order-form__submit { justify-self: start; margin-top: 1rem; }
+.order-dialog { border: 1px solid var(--line); max-width: min(28rem, 90%); padding: 2rem; color: var(--ink); }
+.order-dialog::backdrop { background: rgb(16 34 32 / 70%); }
 .site-footer { background: var(--ink); color: var(--paper); }
 .site-footer__inner { padding-block: 2rem; }
 .site-footer a:hover { color: #f6d796; }
@@ -119,6 +119,9 @@ dialog::backdrop { background: rgb(16 34 32 / 70%); }
 .product-card:hover { border-color: var(--ink); }
 .order-form :is(input, select, textarea):hover { border-color: var(--ink); }
 .order-form [aria-invalid="true"] { border-color: var(--error); }
-.dialog-heading { display: flex; flex-wrap: wrap; align-items: start; justify-content: space-between; gap: .75rem; }
-dialog { width: min(36rem, 94%); max-width: 94%; max-height: 90vh; overflow-y: auto; }
+.order-dialog__heading { display: flex; flex-wrap: wrap; align-items: start; justify-content: space-between; gap: .75rem; }
+.order-dialog { width: min(36rem, 94%); max-width: 94%; max-height: 90vh; overflow-y: auto; }
 .success-message { padding: .8rem 1rem; margin-block: 1rem; border-inline-start: 4px solid var(--success); background: var(--mist); }
+
+.button--secondary { background: white; color: var(--ink); border: 1px solid var(--line); }
+.button--secondary:hover { background: var(--mist); color: var(--ink); }
