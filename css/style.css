@@ -97,3 +97,5 @@ dialog::backdrop { background: rgb(16 34 32 / 70%); }
   .site-nav { font-size: .94rem; }
   .product-card__image { max-height: 19rem; object-fit: contain; background: #edf0e9; }
 }
+
+.home-note { margin-top: var(--space); }
